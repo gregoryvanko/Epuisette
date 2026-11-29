@@ -6,13 +6,14 @@
 // ============================================================
 
 /* [Panier] */
-largeur      = 200;   // largeur (axe X) - limitée par le plateau d'impression
-profondeur   = 160;   // de la lame au fond du panier (axe Y)
-hauteur      = 75;    // hauteur de la paroi arrière
-haut_avant   = 25;    // hauteur des flancs côté lame
+// Version réduite de 10 % (29/11/2026). Ancienne taille : largeur 200, profondeur 160, hauteur 75, haut_avant 25, lame_long 25.
+largeur      = 180;   // largeur (axe X) - limitée par le plateau d'impression
+profondeur   = 144;   // de la lame au fond du panier (axe Y)
+hauteur      = 67.5;    // hauteur de la paroi arrière
+haut_avant   = 22.5;    // hauteur des flancs côté lame
 paroi        = 3;     // épaisseur des parois
 fond_ep      = 4;     // épaisseur du fond
-lame_long    = 25;    // longueur du biseau de la lame avant
+lame_long    = 22.5;    // longueur du biseau de la lame avant
 lame_bout    = 2;     // épaisseur au bout de la lame (ne pas descendre < 1.6)
 
 /* [Drainage] */
@@ -25,7 +26,7 @@ trou_pas     = 14;    // entraxe des trous
 marge        = 10;    // bande pleine le long des parois
 
 /* [Douille de perche] */
-perche_d     = 25;    // diamètre extérieur de la perche (manche à balai ~22-25, PVC 32...)
+perche_d     = 22;    // diamètre extérieur du manche (mesuré : 22 mm). Ancienne valeur : 25
 jeu          = 0.6;   // jeu d'emmanchement
 douille_long = 65;
 douille_ep   = 4;
