@@ -1,0 +1,46 @@
+# Pelle-panier pour regard Ø 30 cm
+
+Pelle-panier imprimable en 3D, montée sur une perche, pour retirer les déchets solides (blocs de savon durcis, etc.) au fond d'un regard de 2 m de profondeur rempli d'eau, avec une ouverture de 30 cm de diamètre.
+
+![Aperçu](Apercus/apercu_rapide.png)
+
+## Contenu du dossier
+```
+README.md
+Apercus/apercu_rapide.png                         aperçu du modèle
+Documentation/resume_projet_outil_regard.pdf      résumé du projet
+Modeles_3D/Source_OpenSCAD/pelle_panier_regard.scad   source paramétrique OpenSCAD
+Modeles_3D/STL_a_imprimer/pelle_panier_regard_rapide.stl  fichier à imprimer
+```
+
+## La pièce
+- Panier ouvert à l'avant, lame biseautée (2 mm au bout), dessous plat qui glisse sur le fond.
+- Fond et paroi arrière ajourés de fentes de 8 mm pour le drainage, avec une traverse centrale pour la rigidité.
+- Douille pour perche Ø 25 mm, inclinée à 75° par rapport au fond, 2 trous pour boulons M5 inox.
+- Anneau pour une corde de sécurité.
+
+## Dimensions
+- Panier 200 × 160 × 75 mm, parois 3 mm, fond 4 mm.
+- Emprise au sol 200 × 206 mm (diagonale 287 mm, passe dans une ouverture de 300 mm).
+
+## Temps d'impression estimés (PrusaSlicer, profil approchant une X1C, PETG, 4 périmètres)
+| Couche 0.20 | Couche 0.28 | PETG |
+|---|---|---|
+| 6 h 01 | 4 h 31 | ~165 cm³ (~210 g) |
+
+Les valeurs seront différentes dans Bambu Studio.
+
+## Avant d'imprimer, à mesurer / ajuster dans le fichier .scad
+- `perche_d` : diamètre réel de votre perche.
+- `angle_perche` : si le regard fait 30 cm sur toute la hauteur, la perche sera presque verticale (essayer 80-85).
+- `fente_l` : largeur des fentes, doit rester plus petite que les plus petits morceaux à récupérer.
+- Plateau d'imprimante : il faut au moins ~200 × 210 mm. Sinon réduire `largeur`.
+
+Le fichier vérifie automatiquement que la pièce passe dans l'ouverture.
+
+## Impression (suggestions, non testées)
+- PETG (ou ASA). Éviter le PLA (fragile, vieillit mal dans l'eau).
+- Fond sur le plateau, pas de support nécessaire en principe (douille à 15° de la verticale).
+- 4-5 périmètres, 5 couches dessus/dessous, remplissage 40 % gyroïde ou plus.
+- Attention : un remplissage fermé emprisonne de l'air et la pièce peut flotter. Soit remplissage 100 %, soit lester (plomb/boulons), soit accepter de la pousser au fond avec la perche.
+- Fixer la perche avec des boulons M5 inox + écrous nylstop, et attacher la corde de sécurité à l'anneau.
