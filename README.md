@@ -20,21 +20,21 @@ Modeles_3D/STL_a_imprimer/pelle_panier_regard_rapide.stl  fichier à imprimer
 - Anneau pour une corde de sécurité.
 
 ## Dimensions
-- Panier 180 × 144 × 67,5 mm, parois 3 mm, fond 4 mm.
-- Emprise au sol 180 × 187 mm (diagonale 259 mm, passe dans une ouverture de 300 mm).
+- Panier 162 × 129,6 × 60,75 mm, parois 3 mm, fond 4 mm (deux réductions de 10 % par rapport au modèle d'origine de 200 × 160 × 75 mm).
+- Emprise au sol 162 × 172,5 mm (diagonale 237 mm, passe dans une ouverture de 300 mm).
 
 ## Temps d'impression estimés (PrusaSlicer, profil approchant une X1C, PETG, 4 périmètres)
 | Couche 0.20 | Couche 0.28 | PETG |
 |---|---|---|
-| ~5 h | 3 h 46 | ~137 cm³ (~175 g) |
+| ~4 h 20 | ~3 h 15 | ~118 cm³ (~150 g) |
 
-Les valeurs seront différentes dans Bambu Studio.
+Valeurs extrapolées à partir de la version précédente (volume de la pièce −14 %), pas encore recalculées dans un slicer. Elles seront différentes dans Bambu Studio.
 
 ## Avant d'imprimer, à mesurer / ajuster dans le fichier .scad
 - `perche_d` : diamètre réel du manche (actuellement 22 mm). `jeu` (0,6 mm) règle le serrage.
 - `angle_perche` : si le regard fait 30 cm sur toute la hauteur, la perche sera presque verticale (essayer 80-85).
 - `fente_l` : largeur des fentes, doit rester plus petite que les plus petits morceaux à récupérer.
-- Plateau d'imprimante : il faut au moins ~180 × 190 mm. Sinon réduire `largeur`.
+- Plateau d'imprimante : il faut au moins ~165 × 175 mm. Sinon réduire `largeur`.
 
 Le fichier vérifie automatiquement que la pièce passe dans l'ouverture.
 
