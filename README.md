@@ -17,7 +17,7 @@ Modeles_3D/STL_a_imprimer/pelle_panier_regard_rapide.stl  fichier à imprimer
 - Panier ouvert à l'avant, lame biseautée (2 mm au bout), dessous plat qui glisse sur le fond.
 - Fond et paroi arrière ajourés de fentes de 8 mm pour le drainage, avec une traverse centrale pour la rigidité.
 - Douille pour manche Ø 22 mm (alésage 22,6 mm, soit 0,6 mm de jeu), inclinée à 75° par rapport au fond, 2 trous pour boulons M5 inox.
-- Anneau pour une corde de sécurité.
+- Pas d'anneau de corde de sécurité (retiré ; remettre `anneau = true` dans le .scad pour le rajouter). La corde peut passer dans une fente de la paroi arrière ou autour de la douille.
 
 ## Dimensions
 - Panier 145,8 × 116,6 × 54,7 mm, parois 3 mm, fond 4 mm (trois réductions de 10 % par rapport au modèle d'origine de 200 × 160 × 75 mm, soit −27 %).
@@ -43,4 +43,4 @@ Le fichier vérifie automatiquement que la pièce passe dans l'ouverture.
 - Fond sur le plateau, pas de support nécessaire en principe (douille à 15° de la verticale).
 - 4-5 périmètres, 5 couches dessus/dessous, remplissage 40 % gyroïde ou plus.
 - Attention : un remplissage fermé emprisonne de l'air et la pièce peut flotter. Soit remplissage 100 %, soit lester (plomb/boulons), soit accepter de la pousser au fond avec la perche.
-- Fixer la perche avec des boulons M5 inox + écrous nylstop, et attacher la corde de sécurité à l'anneau.
+- Fixer la perche avec des boulons M5 inox + écrous nylstop, et attacher la corde de sécurité dans une fente arrière ou autour de la douille.

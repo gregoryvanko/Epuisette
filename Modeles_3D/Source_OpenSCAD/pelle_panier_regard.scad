@@ -36,6 +36,7 @@ douille_ep   = 4;
 angle_perche = 75;    // angle perche / fond (90 = perche verticale)
 vis_d        = 5.5;   // trous traversants pour vis/boulon M5 inox
 eye_d        = 8;     // anneau pour une corde de sécurité
+anneau       = false; // true = ajoute l'anneau de corde en haut de la paroi arrière (retiré le 05/12/2026)
 
 /* [Contrôle] */
 diam_regard  = 300;   // ouverture du regard
@@ -108,8 +109,8 @@ module pelle() {
       translate([0,profondeur-paroi,0]) cube([largeur,paroi,hauteur]);
       douille_pleine();
       renfort();
-      // anneau de corde de sécurité, coin arrière gauche
-      translate([paroi+eye_d, profondeur-paroi/2, hauteur]) rotate([90,0,0])
+      // anneau de corde de sécurité, coin arrière gauche (désactivable avec le paramètre anneau)
+      if (anneau) translate([paroi+eye_d, profondeur-paroi/2, hauteur]) rotate([90,0,0])
         difference(){ hull(){ cylinder(d=eye_d+8, h=paroi, center=true); translate([0,-eye_d,0]) cylinder(d=eye_d+8,h=paroi,center=true);} cylinder(d=eye_d,h=paroi+2,center=true); }
     }
     if (motif == "trous") { trous_fond(); trous_arriere(); }
