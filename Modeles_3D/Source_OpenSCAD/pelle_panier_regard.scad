@@ -34,6 +34,9 @@ jeu          = 0.6;   // jeu d'emmanchement
 douille_long = 65;
 douille_ep   = 4;
 angle_perche = 75;    // angle perche / fond (90 = perche verticale)
+douille_vers_avant = true; // true : le haut de la douille penche au-dessus du panier, donc quand on tient
+                           // la perche verticale, la lame se relève et le panier bascule vers l'arrière.
+                           // false : ancienne version (la lame pique vers le bas).
 vis_d        = 5.5;   // trous traversants pour vis/boulon M5 inox
 eye_d        = 8;     // anneau pour une corde de sécurité
 anneau       = false; // true = ajoute l'anneau de corde en haut de la paroi arrière (retiré le 05/12/2026)
@@ -45,7 +48,12 @@ $fn = 48;
 
 R_out = perche_d/2 + jeu/2 + douille_ep;
 tilt  = 90 - angle_perche;
-socket_y = profondeur - paroi + R_out - 1;  // axe de la douille, derrière la paroi arrière
+rot   = douille_vers_avant ? tilt : -tilt;   // rotation autour de X appliquée à la douille
+// axe de la douille au pied, derrière la paroi arrière.
+// Vers l'avant : on recule le pied pour que la douille ne déborde pas dans le panier sous le haut de la paroi.
+socket_y = douille_vers_avant
+  ? profondeur - paroi + R_out/cos(tilt) + hauteur*tan(tilt)
+  : profondeur - paroi + R_out - 1;
 
 // extrusion d'un profil (Y,Z) le long de X
 module yz(h) rotate([90,0,90]) linear_extrude(h) children();
@@ -53,10 +61,18 @@ module yz(h) rotate([90,0,90]) linear_extrude(h) children();
 module flanc() yz(paroi) polygon([[0,0],[profondeur,0],[profondeur,hauteur],[lame_long,haut_avant],[0,fond_ep]]);
 
 module douille_pleine() {
-  translate([largeur/2, socket_y, 0]) rotate([-tilt,0,0]) cylinder(r=R_out, h=douille_long);
+  translate([largeur/2, socket_y, 0]) rotate([rot,0,0]) cylinder(r=R_out, h=douille_long);
+  // bloc plein qui relie la douille à la paroi arrière, sans déborder dans le panier
+  intersection() {
+    hull() {
+      translate([largeur/2, socket_y, 0]) rotate([rot,0,0]) cylinder(r=R_out, h=douille_long);
+      translate([largeur/2 - R_out, profondeur-paroi, 0]) cube([2*R_out, paroi, hauteur]);
+    }
+    translate([0, profondeur-paroi, 0]) cube([largeur, 3*R_out + douille_long, 2*douille_long]);
+  }
 }
 module douille_creuse() {
-  translate([largeur/2, socket_y, 0]) rotate([-tilt,0,0]) {
+  translate([largeur/2, socket_y, 0]) rotate([rot,0,0]) {
     translate([0,0,fond_ep]) cylinder(d=perche_d+jeu, h=douille_long);
     for (z=[douille_long*0.4, douille_long*0.8])
       translate([0,0,z]) rotate([0,90,0]) cylinder(d=vis_d, h=3*R_out, center=true);
@@ -65,7 +81,7 @@ module douille_creuse() {
 module renfort() {   // goussets entre douille et paroi arrière
   for (dx=[-1,1]) hull() {
     translate([largeur/2 + dx*(R_out-2) - 2, profondeur-paroi, 0]) cube([4, 1, hauteur*0.9]);
-    translate([largeur/2 + dx*(R_out-2), socket_y, 0]) rotate([-tilt,0,0]) cylinder(d=4, h=douille_long*0.7);
+    translate([largeur/2 + dx*(R_out-2), socket_y, 0]) rotate([rot,0,0]) cylinder(d=4, h=douille_long*0.7);
   }
 }
 
@@ -123,7 +139,9 @@ module pelle() {
 pelle();
 
 // Contrôle d'encombrement : diagonale de l'empreinte au sol vs ouverture
-emprise_y = socket_y + R_out*cos(tilt) + douille_long*sin(tilt);  // le haut de la douille penche vers l arriere
+emprise_y = douille_vers_avant
+  ? socket_y + R_out/cos(tilt)                                  // le pied de la douille est le point le plus en arrière
+  : socket_y + R_out*cos(tilt) + douille_long*sin(tilt);      // le haut de la douille penche vers l'arrière
 diag = sqrt(largeur*largeur + emprise_y*emprise_y);  // majorant prudent (la douille est etroite)
 echo(str("Empreinte ", largeur, " x ", emprise_y, " mm, diagonale ", diag, " mm, ouverture ", diam_regard, " mm"));
 assert(diag < diam_regard - 10, "La pelle ne passe pas dans le regard : réduire largeur ou profondeur");

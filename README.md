@@ -16,17 +16,17 @@ Modeles_3D/STL_a_imprimer/pelle_panier_regard_rapide.stl  fichier à imprimer
 ## La pièce
 - Panier ouvert à l'avant, lame biseautée (2 mm au bout), dessous plat qui glisse sur le fond.
 - Fond et paroi arrière ajourés de fentes de 8 mm pour le drainage, avec une traverse centrale pour la rigidité.
-- Douille pour manche Ø 22 mm (alésage 22,6 mm, soit 0,6 mm de jeu), inclinée à 75° par rapport au fond, 2 trous pour boulons M5 inox.
+- Douille pour manche Ø 22 mm (alésage 22,6 mm, soit 0,6 mm de jeu), inclinée à 75° par rapport au fond et penchée vers l'avant, au-dessus du panier : quand on tient la perche verticale, la lame se relève et le panier bascule vers l'arrière (paramètre `douille_vers_avant`). 2 trous pour boulons M5 inox.
 - Pas d'anneau de corde de sécurité (retiré ; remettre `anneau = true` dans le .scad pour le rajouter). La corde peut passer dans une fente de la paroi arrière ou autour de la douille.
 
 ## Dimensions
 - Panier 145,8 × 116,6 × 54,7 mm, parois 3 mm, fond 4 mm (trois réductions de 10 % par rapport au modèle d'origine de 200 × 160 × 75 mm, soit −27 %).
-- Emprise au sol 145,8 × 159,5 mm (diagonale 216 mm, passe dans une ouverture de 300 mm).
+- Emprise au sol 145,8 × 160 mm (diagonale 216 mm, passe dans une ouverture de 300 mm).
 
 ## Temps d'impression estimés (PrusaSlicer, profil approchant une X1C, PETG, 4 périmètres)
 | Couche 0.20 | Couche 0.28 | PETG |
 |---|---|---|
-| ~3 h 45 | ~2 h 50 | ~101 cm³ (~130 g) |
+| ~4 h | ~3 h | ~110 cm³ (~140 g) |
 
 Valeurs extrapolées à partir de la version précédente (volume de la pièce −14 % à chaque réduction), pas encore recalculées dans un slicer. Elles seront différentes dans Bambu Studio.
 
