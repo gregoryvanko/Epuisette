@@ -11,6 +11,8 @@ Apercus/apercu_rapide.png                         aperçu du modèle
 Documentation/resume_projet_outil_regard.pdf      résumé du projet
 Modeles_3D/Source_OpenSCAD/pelle_panier_regard.scad   source paramétrique OpenSCAD
 Modeles_3D/STL_a_imprimer/pelle_panier_regard_rapide.stl  fichier à imprimer
+Modeles_3D/Source_CadQuery/pelle_panier_regard.py         même pièce en CadQuery (génère le STEP)
+Modeles_3D/STEP/pelle_panier_regard.step                  STEP à surfaces exactes (Onshape, Fusion, FreeCAD...)
 ```
 
 ## La pièce
@@ -44,3 +46,8 @@ Le fichier vérifie automatiquement que la pièce passe dans l'ouverture.
 - 4-5 périmètres, 5 couches dessus/dessous, remplissage 40 % gyroïde ou plus.
 - Attention : un remplissage fermé emprisonne de l'air et la pièce peut flotter. Soit remplissage 100 %, soit lester (plomb/boulons), soit accepter de la pousser au fond avec la perche.
 - Fixer la perche avec des boulons M5 inox + écrous nylstop, et attacher la corde de sécurité dans une fente arrière ou autour de la douille.
+
+## Fichier STEP (Onshape, Fusion, FreeCAD...)
+`Modeles_3D/STEP/pelle_panier_regard.step` est généré par le script CadQuery, qui reprend les mêmes paramètres que le .scad (`python pelle_panier_regard.py sortie.step`, nécessite `pip install cadquery`). Plans et cylindres sont exacts. À l'import dans Onshape, on obtient un solide sans historique : modifiable en modélisation directe (déplacer/décaler des faces, congés), mais pas paramétrique.
+
+Attention : le .scad et le script CadQuery sont deux sources séparées. Toute modification de paramètre doit être faite dans les deux, sinon le STL et le STEP ne correspondront plus.
