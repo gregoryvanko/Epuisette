@@ -6,16 +6,17 @@
 // ============================================================
 
 /* [Panier] */
-// Version réduite deux fois de 10 % (29/11/2026 puis 04/12/2026), soit -19 % par rapport à l'original.
+// Version réduite trois fois de 10 % (29/11, 04/12 et 05/12/2026), soit -27,1 % par rapport à l'original.
+// Avant-dernière taille : largeur 162, profondeur 129.6, hauteur 60.75, haut_avant 20.25, lame_long 20.25.
 // Taille d'origine : largeur 200, profondeur 160, hauteur 75, haut_avant 25, lame_long 25.
 // Taille précédente : largeur 180, profondeur 144, hauteur 67.5, haut_avant 22.5, lame_long 22.5.
-largeur      = 162;   // largeur (axe X) - limitée par le plateau d'impression
-profondeur   = 129.6; // de la lame au fond du panier (axe Y)
-hauteur      = 60.75; // hauteur de la paroi arrière
-haut_avant   = 20.25; // hauteur des flancs côté lame
+largeur      = 145.8;   // largeur (axe X) - limitée par le plateau d'impression
+profondeur   = 116.64; // de la lame au fond du panier (axe Y)
+hauteur      = 54.675; // hauteur de la paroi arrière
+haut_avant   = 18.225; // hauteur des flancs côté lame
 paroi        = 3;     // épaisseur des parois
 fond_ep      = 4;     // épaisseur du fond
-lame_long    = 20.25; // longueur du biseau de la lame avant
+lame_long    = 18.225; // longueur du biseau de la lame avant
 lame_bout    = 2;     // épaisseur au bout de la lame (ne pas descendre < 1.6)
 
 /* [Drainage] */
