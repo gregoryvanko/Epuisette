@@ -105,11 +105,20 @@ module fentes_fond() {
     for (seg=[[y0, ym-traverse/2], [ym+traverse/2, y1]])
       translate([x, seg[0], -1]) cube([fente_l, seg[1]-seg[0], fond_ep+2]);
 }
+// Fentes de la paroi arrière : même nombre de chaque côté de la douille, réparties régulièrement
+// sur toute la largeur disponible (symétrie par rapport au milieu).
 module fentes_arriere() {
-  pas = fente_l + nervure;
-  for (x=[paroi+marge : pas : largeur-paroi-marge-fente_l])
-    if (x+fente_l < largeur/2-R_out-4 || x > largeur/2+R_out+4)
-      translate([x, profondeur-paroi-1, fond_ep+marge]) cube([fente_l, paroi+2, hauteur-fond_ep-2*marge]);
+  a = paroi + marge;                  // début de la zone à gauche
+  b = largeur/2 - R_out - 4;          // fin de la zone à gauche (avant la douille)
+  w = b - a;
+  n = floor((w + nervure) / (fente_l + nervure));   // nombre de fentes par côté, nervure mini respectée
+  ecart = n > 1 ? (w - n*fente_l) / (n-1) : 0;       // nervure réelle, identique entre toutes les fentes
+  if (n >= 1)
+    for (i=[0:n-1]) {
+      x = n > 1 ? a + i*(fente_l + ecart) : a + (w - fente_l)/2;
+      for (xx=[x, largeur - x - fente_l])          // côté gauche et son miroir à droite
+        translate([xx, profondeur-paroi-1, fond_ep+marge]) cube([fente_l, paroi+2, hauteur-fond_ep-2*marge]);
+    }
 }
 
 module pelle() {
